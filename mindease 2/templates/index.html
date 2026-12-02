@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindEase — a calm place to talk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <h1>MindEase</h1>
+      <p>A calm place to talk, for students.</p>
+    </div>
+
+    <div class="starters" role="group" aria-label="Conversation starters">
+      <p class="rail-label">Start with</p>
+      <button type="button" data-prompt="I'm feeling really stressed about everything I have to do.">Stressed</button>
+      <button type="button" data-prompt="I feel anxious and I can't stop worrying.">Anxious</button>
+      <button type="button" data-prompt="I've been feeling lonely lately.">Lonely</button>
+      <button type="button" data-prompt="My exams are coming and I'm scared I'll fail.">Exam pressure</button>
+      <button type="button" data-prompt="I just want to talk.">Just talk</button>
+      <button type="button" data-prompt="What helplines and support resources are available?">Helplines</button>
+    </div>
+
+    <div class="rail-foot">
+      <button id="resetBtn" class="ghost" type="button">New chat</button>
+      <p class="fine">MindEase is supportive conversation, not medical advice or diagnosis. In an emergency, call your local emergency number or a helpline.</p>
+      <p class="fine mode" id="modeNote" data-mode="{{ mode }}">
+        {% if mode == 'gemini' %}Replies powered by Gemini{% else %}Offline mode: Gemini key not set{% endif %}
+      </p>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="chat" id="chatWindow" aria-live="polite">
+      <div class="msg bot"><p>Hi, I'm MindEase. How are you arriving today?</p></div>
+    </div>
+
+    <form id="chatForm" class="composer" autocomplete="off">
+      <label for="messageInput" class="sr">Message</label>
+      <textarea id="messageInput" rows="1" maxlength="500" placeholder="Say what's on your mind"></textarea>
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
